@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Menu | Dos Charros TexMex</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#93000b", "primary-container": "#b91c1c", "on-primary": "#ffffff",
+        "on-primary-container": "#ffcdc7", "primary-fixed": "#ffdad6", "primary-fixed-dim": "#ffb4ab",
+        "secondary": "#904d00", "secondary-container": "#fe932c", "on-secondary": "#ffffff",
+        "on-secondary-container": "#663500", "tertiary": "#005223", "tertiary-container": "#006d30",
+        "on-tertiary": "#ffffff", "on-tertiary-container": "#8bed9d",
+        "surface": "#fdf9e9", "surface-bright": "#fdf9e9", "surface-dim": "#dedacb",
+        "surface-container-lowest": "#ffffff", "surface-container-low": "#f8f4e4",
+        "surface-container": "#f2eede", "surface-container-high": "#ece8d9",
+        "surface-container-highest": "#e6e3d3", "surface-variant": "#e6e3d3",
+        "on-surface": "#1c1c13", "on-surface-variant": "#5b403d",
+        "background": "#fdf9e9", "on-background": "#1c1c13",
+        "inverse-surface": "#323126", "inverse-on-surface": "#f5f1e1", "inverse-primary": "#ffb4ab",
+        "outline": "#8f6f6c", "outline-variant": "#e4beb9",
+        "error": "#ba1a1a", "on-error": "#ffffff"
+      },
+      borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+      fontFamily: { "headline": ["Noto Serif", "serif"], "body": ["Plus Jakarta Sans", "sans-serif"], "label": ["Plus Jakarta Sans", "sans-serif"] }
+    }
+  }
+}
+</script>
+<style>
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+  .glass-nav { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .tab-btn.active { background: #93000b; color: #fff; }
+  .menu-section { display: none; }
+  .menu-section.active { display: block; }
+</style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+
+<!-- ===== NAV ===== -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 glass-nav shadow-sm">
+  <div class="hidden md:flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
+    <a href="index.html" class="font-headline text-2xl font-black italic text-primary">Dos Charros</a>
+    <div class="flex gap-8 items-center font-label text-base">
+      <a href="menu.html" class="text-primary font-bold border-b-2 border-primary pb-0.5">Menu</a>
+      <a href="reservations.html" class="text-on-surface hover:text-primary transition-colors font-medium">Reservations</a>
+      <a href="catering.html" class="text-on-surface hover:text-primary transition-colors font-medium">Catering</a>
+      <a href="about.html" class="text-on-surface hover:text-primary transition-colors font-medium">About</a>
+    </div>
+    <a href="reservations.html" class="bg-primary text-on-primary px-6 py-2.5 rounded-xl font-bold hover:bg-primary-container transition-all shadow-md">Order Now</a>
+  </div>
+  <div class="flex md:hidden justify-between items-center px-4 h-16 bg-surface/80 glass-nav">
+    <button id="mobile-menu-btn" class="text-primary p-1"><span class="material-symbols-outlined">menu</span></button>
+    <a href="index.html" class="font-headline text-xl font-black text-primary">Dos Charros</a>
+    <a href="reservations.html" class="bg-primary-container text-on-primary-container px-4 py-1.5 rounded-full font-bold text-sm">Order</a>
+  </div>
+</nav>
+<div id="mobile-menu" class="fixed inset-0 z-[200] bg-surface flex flex-col p-8 gap-6 hidden">
+  <div class="flex justify-between items-center">
+    <span class="font-headline text-2xl font-black text-primary">Dos Charros</span>
+    <button id="close-menu-btn" class="text-on-surface"><span class="material-symbols-outlined text-3xl">close</span></button>
+  </div>
+  <nav class="flex flex-col gap-5 mt-6">
+    <a href="index.html" class="font-headline text-3xl font-black text-on-surface hover:text-primary transition-colors border-b border-outline-variant/20 pb-4">Home</a>
+    <a href="menu.html" class="font-headline text-3xl font-black text-primary border-b border-outline-variant/20 pb-4">Menu</a>
+    <a href="reservations.html" class="font-headline text-3xl font-black text-on-surface hover:text-primary transition-colors border-b border-outline-variant/20 pb-4">Reservations</a>
+    <a href="catering.html" class="font-headline text-3xl font-black text-on-surface hover:text-primary transition-colors border-b border-outline-variant/20 pb-4">Catering</a>
+    <a href="about.html" class="font-headline text-3xl font-black text-on-surface hover:text-primary transition-colors border-b border-outline-variant/20 pb-4">About</a>
+  </nav>
+  <div class="mt-auto"><a href="reservations.html" class="block w-full bg-primary text-on-primary py-4 rounded-xl font-bold text-xl text-center">Reserve a Table</a></div>
+</div>
+
+<main class="pt-16">
+
+<!-- ===== HERO ===== -->
+<section class="relative h-56 md:h-72 overflow-hidden">
+  <img class="w-full h-full object-cover brightness-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdPRt-aa7qidCrmfeZyUWiTj_mBw9ZEdW1wFM26a6ffvtajHRQwAqh0a0vGDV3f04KnFb7mvgb_gDrpCN0u4siRwMn-Ck8od5rI5tldOCJESQsl1cuQ5XF4t7xnnOeuhH6DZBHpV8JrepQpUuq_I7kDOA0kl7yWMKzO95rpiyBM3-rNs_AxZLq-adPF_y8nUuHHTgEzyf5Yw0il0cqnqiHjU8_xkASZlzEAbgmY95tl-5t5oGPaadNpkCpXMNyMTgeXxhHyFcAZcI" alt="Menu hero"/>
+  <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
+    <span class="text-secondary-container font-bold uppercase tracking-widest text-sm mb-2">Handcrafted with Love</span>
+    <h1 class="font-headline text-4xl md:text-6xl font-black text-white">Our Menu</h1>
+  </div>
+</section>
+
+<!-- ===== CATEGORY TABS ===== -->
+<div class="sticky top-16 z-40 bg-surface shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 md:px-8 overflow-x-auto">
+    <div class="flex gap-2 py-3 min-w-max" id="tab-bar">
+      <button class="tab-btn active px-5 py-2 rounded-full font-bold text-sm transition-all bg-primary text-white" data-target="starters">Starters</button>
+      <button class="tab-btn px-5 py-2 rounded-full font-bold text-sm transition-all bg-surface-container text-on-surface hover:bg-surface-container-high" data-target="tacos">Tacos</button>
+      <button class="tab-btn px-5 py-2 rounded-full font-bold text-sm transition-all bg-surface-container text-on-surface hover:bg-surface-container-high" data-target="enchiladas">Enchiladas</button>
+      <button class="tab-btn px-5 py-2 rounded-full font-bold text-sm transition-all bg-surface-container text-on-surface hover:bg-surface-container-high" data-target="fajitas">Fajitas</button>
+      <button class="tab-btn px-5 py-2 rounded-full font-bold text-sm transition-all bg-surface-container text-on-surface hover:bg-surface-container-high" data-target="burritos">Burritos</button>
+      <button class="tab-btn px-5 py-2 rounded-full font-bold text-sm transition-all bg-surface-container text-on-surface hover:bg-surface-container-high" data-target="drinks">Drinks</button>
+      <button class="tab-btn px-5 py-2 rounded-full font-bold text-sm transition-all bg-surface-container text-on-surface hover:bg-surface-container-high" data-target="desserts">Desserts</button>
+    </div>
+  </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-6 md:px-8 py-12 md:py-16">
+
+  <!-- ===== STARTERS ===== -->
+  <div id="starters" class="menu-section active">
+    <div class="mb-8"><h2 class="font-headline text-3xl md:text-4xl font-black text-on-surface">Starters</h2><p class="text-on-surface-variant mt-2">Begin your feast the right way.</p></div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="flex gap-4 bg-surface-container-low p-5 rounded-2xl hover:bg-surface-container-high transition-colors group">
+        <img class="w-24 h-24 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdFn2ZOFCllsI5PMjcHudxAh7mFxIMYe-6Y9jTH4CpB0IO-SwvWPUYwcWaVOz2Whv89mJCE1_mykLEzb2GQAtgic3I88JWOsPSCIG5kdEIXb72jkRYEvIldRObIjLI_NauLI_r5LXxKi6ch1PS26QKf363imxABOojBFK1tK5wwDD8yvXx671-uA55zHedQCuAxgTUiU-TS3fu9IJh9n-ps9TwGLVfn2rNK7NjdifeCWSzy_X1eyr827vc4K39lZyncGO-3Avsr6M" alt="Guacamole"/>
+        <div class="flex-grow min-w-0">
+          <div class="flex justify-between items-start gap-2 mb-1">
+            <h3 class="font-headline font-bold text-lg text-on-surface">House Guacamole</h3>
+            <span class="text-primary font-black shrink-0">$9</span>
+          </div>
+          <p class="text-on-surface-variant text-sm leading-relaxed mb-2">Made tableside with ripe Hass avocados, lime, cilantro, and jalapeño. Served with house chips.</p>
+          <div class="flex gap-2"><span class="px-2 py-0.5 bg-tertiary-container/40 text-tertiary text-[10px] font-bold rounded-full">Vegan</span><span class="px-2 py-0.5 bg-tertiary-container/40 text-tertiary text-[10px] font-bold rounded-full">GF</span></div>
+        </div>
+      </div>
+      <div class="flex gap-4 bg-surface-container-low p-5 rounded-2xl hover:bg-surface-container-high transition-colors group">
+        <img class="w-24 h-24 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAO_T0S-jnY6uGzitdwkQQiw9Xd1I3OIhKSXTKptiA2ejV49od2Gob9d0snrkiWqa6hTyrXbt2r67YqR63Xbd6gEh5U9uftrL8WMLqwz-_QMamFUBnwqUz3u_IsFd0wiJ8zHoH_e1uf0E9BTwoXgiSrg_V9tRNFowi1eYKdtk3W_XwgZ9ud38OuUgjVfx54ICNVzyOLuU-FgxGpsFggYBtSDfM0biNUrAGVUJK9byc3EQthN_YADtrU9fy_-owoKfdj1RBFQ0vsZIg" alt="Queso"/>
+        <div class="flex-grow min-w-0">
+          <div class="flex justify-between items-start gap-2 mb-1">
+            <h3 class="font-headline font-bold text-lg text-on-surface">Queso Fundido</h3>
+            <span class="text-primary font-black shrink-0">$11</span>
+          </div>
+          <p class="text-on-surface-variant text-sm leading-relaxed mb-2">Melted Oaxaca cheese with chorizo and roasted peppers. Served with warm flour tortillas.</p>
+          <div class="flex gap-2"><span class="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold rounded-full">Bestseller</span></div>
+        </div>
+      </div>
+      <div class="flex gap-4 bg-surface-container-low p-5 rounded-2xl hover:bg-surface-container-high transition-colors group">
+        <img class="w-24 h-24 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnfRgywjhE_1H1fVyMeLAROySLdWaGe4D5PxuyxaxwSrnAcCOCrLNqx4zGhdhU0KrgiPEUpln3Thcyx0cVX0sQr1oMBn-qzCduc7STWduXnyBsRIliHEeBJ8QZQa5AKxU53-3KXt1Vy1gT1IhWBYMgY8EmWpWyZQfUkH5vTRjTDRIlGUC9a98OfniyyyQ8-LQ3sKLM-9_RsBIZBq_3gsfUiFf4CyjSot_19TX6l6aV62cajZPS6eDjjnkhcsytBXWX0E5m-q2irRY" alt="Elotes"/>
+        <div class="flex-grow min-w-0">
+          <div class="flex justify-between items-start gap-2 mb-1">
+            <h3 class="font-headline font-bold text-lg text-on-surface">Street Elotes</h3>
+            <span class="text-primary font-black shrink-0">$8</span>
+          </div>
+          <p class="text-on-surface-variant text-sm leading-relaxed">Grilled corn on the cob slathered in cotija, chipotle mayo, and lime zest.</p>
+        </div>
+      </div>
+      <div class="flex gap-4 bg-surface-container-low p-5 rounded-2xl hover:bg-surface-container-high transition-colors group">
+        <img class="w-24 h-24 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIomwbQYtcHidZTCQSmw-Ivetwc6xGHbU-D7yIPF0uKaPI4d78yStGBms9pVO9z6sJtKn72GOoTJk-jhA917FiHE2fa0Sj8cgswaveRgBxrCO8QT1TDqmhcjt6-WtJioUwa5EP3D7ZkoH9XCRfiXIFsGHIZRDOTvXdjBaQNjBMi2TLR3BJ1uIOro2PDeRtSfTB08UbamSva8eSKQxs9QxoPmBmf64sJ-boYmGb_iVdGfZ2CVokPn9dpfXIW6irEaoTlc2dTL52Bf8" alt="Nachos"/>
+        <div class="flex-grow min-w-0">
+          <div class="flex justify-between items-start gap-2 mb-1">
+            <h3 class="font-headline font-bold text-lg text-on-surface">Loaded Nachos</h3>
+            <span class="text-primary font-black shrink-0">$14</span>
+          </div>
+          <p class="text-on-surface-variant text-sm leading-relaxed">Crispy tortilla chips piled with beans, cheese, pico, jalapeños, and sour cream.</p>
+        </div>
+      </div>
+      <div class="flex gap-4 bg-surface-container-low p-5 rounded-2xl hover:bg-surface-container-high transition-colors group">
+        <img class="w-24 h-24 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform" src="https://images.pexels.com/photos/4955215/pexels-photo-4955215.jpeg" alt="Quesadilla"/>
+        <div class="flex-grow min-w-0">
+          <div class="flex justify-between items-start gap-2 mb-1">
+            <h3 class="font-headline font-bold text-lg text-on-surface">Charro Quesadilla</h3>
+            <span class="text-primary font-black shrink-0">$12</span>
+          </div>
+          <p class="text-on-surface-variant text-sm leading-relaxed">Three-cheese blend with grilled chicken in a toasted flour tortilla. Served with salsa verde.</p>
+        </div>
+      </div>
+      <div class="flex gap-4 bg-surface-container-low p-5 rounded-2xl hover:bg-surface-container-high transition-colors group">
+        <img class="w-24 h-24 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDH2xvaCRfZINcjJw1jarMGl7bNnH98xJOegLlwK9Y7mNlVtz9pjCPo9OFkUanEzuO9jpV9jyT-LxuoOBdCQE14LmDFd6ZklCowiEnJODghqf4OM1FfZy5jnpHewRS0McttpOJwwVxzvDEXshC0rT8vbsQ6V7EzWR8XumDT_IDaFkhL-ghwNITMsMA_sMUHf22bW90W3UsGpRISC3v-Tdl8DnL_wGk3tYI59yR6md4dHR_W0zlpJehF3I9FP3XbIE224KL3aIZVbdg" alt="Soup"/>
+        <div class="flex-grow min-w-0">
+          <div class="flex justify-between items-start gap-2 mb-1">
+            <h3 class="font-headline font-bold text-lg text-on-surface">Sopa de Tortilla</h3>
+            <span class="text-primary font-black shrink-0">$9</span>
+          </div>
+          <p class="text-on-surface-variant text-sm leading-relaxed">Rich tomato broth with fried tortilla strips, avocado, crema, and cotija cheese.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TACOS ===== -->
+  <div id="tacos" class="menu-section">
+    <div class="mb-8"><h2 class="font-headline text-3xl md:text-4xl font-black text-on-surface">Tacos</h2><p class="text-on-surface-variant mt-2">Served on handmade corn tortillas. Three per order.</p></div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="flex gap-4 bg-surface-container-low p-5 rounded-2xl hover:bg-surface-container-high transition-colors group">
+        <img class="w-24 h-24 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAducTKhZkdlckHXb6-KPHHEmPWLO4fg0ore8iJdaMFQsjhiNu2--6MgLo7gMb3zaqhaDnyc6Jmi8lOfTo_xPK4VQ5_3sOmo9kZVF6IwdDaDFcO1ZC_PpzKvMwjVLJhAwL-3IJKl-a8I6caH4kadnFVa5m3gpQnHfJd5hSHrHWe9qCGThvKpXVcpLo4z8xG-MryYiyojLucJwSenQl1xJBgsolXCKMgxY3za7G-MNzZ2kiBJ2k6yLz9uXmyQ5l9W0O3KCYbFZJTeVo" alt="Street Tacos"/>
+        <div class="flex-grow min-w-0">
+          <div class="flex justify-between items-start gap-2 mb-1">
+            <h3 class="font-headline font-bold text-lg text-on-surface">Street Taco Trio</h3>
+            <span class="text-primary font-black shrink-0">$14</span>
+          </div>
+          <p class="text-on-surface-variant text-sm leading-relaxed mb-2">Choice of carnitas, al pastor, or barbacoa. Topped with onion and cilantro. Salsa on the side.</p>
+          <div class="flex gap-2"><span class="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold rounded-full">Bestseller</span><span class="px-2 py-0.5 bg-tertiary-container/40 text-tertiary text-[10px] font-bold rounded-full">GF</span></div>
+        </div>
+      </div>
+      <div class="flex gap-4 bg-surface-container-low p-5 rounded-2xl hover:bg-surface-container-high transition-colors group">
+        <img class="w-24 h-24 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYsDScwVn7LrNseAbHqR_aNToriDI7xefa3GaDgTfGOkSNTPi8PlLGB9gy7nJItAzgZY0Xlu6XEBRI763wk41YAweyoWoX7BVFzA1vJl4uOVeusB2Ztce7C1ugQrKsdOegULGJO4HWQXXdaOXVgEgEC6BSMi-8Dz9K4dMIV48_WUw_yp3WI0isPfnKu1vWC6FL-e9W_in8EkQXLEn3jre2LWAh6TGYzsmQodv4J2Jdojo0sS5YrrvPf8vvTGzKHEIWpwI_oIECIag" alt="Brisket Tacos"/>
+        <div class="flex-grow min-w-0">
+          <div class="flex justify-between items-start gap-2 mb-1">
+            <h3 class="font-headline font-bold text-lg text-on-surface">Brisket Tacos</h3>
+            <span class="text-primary font-black shrink-0">$17</span>
+          </div>
+          <p class="text-on-surface-variant text-sm leading-relaxed">24-hour smoked beef brisket, pickled red onion, and chipotle crema on double corn tortillas.</p>
+        </div>
+      </div>
+      <div class="flex gap-4 bg-surface-container-low p-5 rounded-2xl hover:bg-surface-container-high transition-colors group">
+        <img class="w-24 h-24 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8cZDtD0OHA6IM7-QPF2zjFMjyee5nblyXZNrBfobogF7QL4MkNETX9-goVSMilnnNuggjkJEjGLvnPR6HgOFGdn2H0XqcsT8TwlJaSoCnADV3oIIZiQLJLoA0SH-1tEaPe2rHeWwZnDQZCc5bUECx9UDUNClH-kXNo0e2CZPeov1p-LmOrYwVnJn_1en94M9caXIk_h467O4Qye1ETW6KWlxOWIvU0bfk4SgloRKVQMQCUTKWK-t4OZ5mpl7VnZB4tF9zme1q7YM" alt="Fish Tacos"/>
+        <div class="flex-grow min-w-0">
+          <div class="flex justify-between items-start gap-2 mb-1">
+            <h3 class="font-headline font-bold text-lg text-on-surface">Baja Fish Tacos</h3>
+            <span class="text-primary font-black shrink-0">$16</span>
+          </div>
+          <p class="text-on-surface-variant text-sm leading-relaxed">Beer-battered tilapia, shredded cabbage, pico, and lime crema. A coastal classic.</p>
+        </div>
+      </div>
+      <div class="flex gap-4 bg-surface-container-low p-5 rounded-2xl hover:bg-surface-container-high transition-colors group">
+        <img class="w-24 h-24 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArLqaKcEFuP6XRr9MSoAfu-SU5wPzVboKNkePvepLgG714QJxUYsiCkFIQgfkRalxEbFRmePct1YnfW2V7tQAcsh0AXHfn8vN1MV65Lu5im2xrWEzeaAfhKnE2jNTjdx3S-M6OvTDs1cM1mmr9U-O9uQQD2GFxVXWHaYamjyXKOpwX9YO6a6MMVmf4C-m45fYPdFOAxXhlyAk2uYwepsynK4gvNUSobroT6197g4jQmEq8QCf4hlKADLJGq_UsDjlqDYj_ozAI6nY" alt="Veggie Tacos"/>
+        <div class="flex-grow min-w-0">
+          <div class="flex justify-between items-start gap-2 mb-1">
+            <h3 class="font-headline font-bold text-lg text-on-surface">Roasted Veggie Tacos</h3>
+            <span class="text-primary font-black shrink-0">$13</span>
+          </div>
+          <p class="text-on-surface-variant text-sm leading-relaxed">Charred zucchini, peppers, mushrooms, and black beans with avocado crema.</p>
+          <div class="flex gap-2 mt-2"><span class="px-2 py-0.5 bg-tertiary-container/40 text-tertiary text-[10px] font-bold rounded-full">Vegan</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ENCHILADAS ===== -->
+  <div id="enchiladas" class="menu-section">
+    <div class="mb-8"><h2 class="font-headline text-3xl md:text-4xl font-black text-on-surface">Enchiladas</h2><p class="text-on-surface-variant mt-2">Served with Mexican rice and charro beans.</p></div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="flex gap-4 bg-surface-container-low p-5 rounded-2xl hover:bg-surface-container-high transition-colors group">
+        <img class="w-24 h-24 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1fUlrYh3tTy-H1WVRX60x4tFU_l1X6Xn9wG6t-CRLTrxxYdoLHcy5tZue9_IUCQtgYrPRLsRa3Abslk9HA44IzQW7Umbve2WGz5b1_47dGbjy95D28mISPh68EOu1TiVvcN_T6sC1NtUHSFOleWpnorxyxQhP0wuGjX_3hZFK5DH_HWC3DD0c0ZXpJUSCOufjjx184-pFG7ajcH9BNEjU2fpHlELTbEeqbgNUwD67yRzlLR77ni4ogFHF4bcDnxlX1NK90TDFes0" alt="Tex-Mex Enchiladas"/>
+        <div class="flex-grow min-w-0">
+          <div class="flex justify-between items-start gap-2 mb-1">
+            <h3 class="font-headline font-bold text-lg text-on-surface">Tex-Mex Enchiladas</h3>
+            <span class="text-primary font-black shrink-0">$16</span>
+          </div>
+          <p class="text-on-surface-variant text-sm leading-relaxed mb-2">Cheese and onion stuffed corn tortillas smothered in our signature red chili gravy.</p>
+          <div class="flex gap-2"><span class="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold rounded-full">House Specialty</span></div>
+        </div>
+      </div>
+      <div class="flex gap-4 bg-surface-container-low p-5 rounded-2xl hover:bg-surface-container-high transition-colors group">
+        <img class="w-24 h-24 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBscv0WDVIq_akIz047KbQzajQ8tqNBhzpuxoY4pD_dP7lId-2nNDofBXqHqNlVPkLnTMD3M-2gTK7dwCb1QpJ1NZQ0juLK6mE0F8xq5YCrLu6mm6zTYn9gK_53MTKWb4v-Hp69_CpPTmJg6g33ImoLcEycaqtBklYzv_5qlFOq5vfbOA28yRt4Fqj9YGC8E5d2b7fHYnX3Y66kDmiCEI4vvv7zfpo4-tj-OU_eg-h6tu517aA-zaJHCeuv2_ESkhS80ZuJbJaZuxs" alt="Chicken Enchiladas"/>
+        <div class="flex-grow min-w-0">
+          <div class="flex justify-between items-start gap-2 mb-1">
+            <h3 class="font-headline font-bold text-lg text-on-surface">Chicken Mole Enchiladas</h3>
+            <span class="text-primary font-black shrink-0">$18</span>
+          </div>
+          <p class="text-on-surface-variant text-sm leading-relaxed">Shredded chicken in our grandmother's mole sauce. Complex, rich, and deeply satisfying.</p>
+        </div>
+      </div>
+      <div class="flex gap-4 bg-surface-container-low p-5 rounded-2xl hover:bg-surface-container-high transition-colors group">
+        <img class="w-24 h-24 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform" src="https://images.pexels.com/photos/4958792/pexels-photo-4958792.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&fit=crop" alt="Brisket Enchiladas"/>
+        <div class="flex-grow min-w-0">
+          <div class="flex justify-between items-start gap-2 mb-1">
+            <h3 class="font-headline font-bold text-lg text-on-surface">Brisket Enchiladas</h3>
+            <span class="text-primary font-black shrink-0">$21</span>
+          </div>
+          <p class="text-on-surface-variant text-sm leading-relaxed">Smoked brisket rolled in corn tortillas with a smoky red sauce and melted pepper jack.</p>
+        </div>
+      </div>
+      <div class="flex gap-4 bg-surface-container-low p-5 rounded-2xl hover:bg-surface-container-high transition-colors group">
+        <img class="w-24 h-24 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArLqaKcEFuP6XRr9MSoAfu-SU5wPzVboKNkePvepLgG714QJxUYsiCkFIQgfkRalxEbFRmePct1YnfW2V7tQAcsh0AXHfn8vN1MV65Lu5im2xrWEzeaAfhKnE2jNTjdx3S-M6OvTDs1cM1mmr9U-O9uQQD2GFxVXWHaYamjyXKOpwX9YO6a6MMVmf4C-m45fYPdFOAxXhlyAk2uYwepsynK4gvNUSobroT6197g4jQmEq8QCf4hlKADLJGq_UsDjlqDYj_ozAI6nY" alt="Green Enchiladas"/>
+        <div class="flex-grow min-w-0">
+          <div class="flex justify-between items-start gap-2 mb-1">
+            <h3 class="font-headline font-bold text-lg text-on-surface">Enchiladas Verdes</h3>
+            <span class="text-primary font-black shrink-0">$16</span>
+          </div>
+          <p class="text-on-surface-variant text-sm leading-relaxed">Chicken enchiladas in a bright, tangy tomatillo sauce with crema and queso fresco.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FAJITAS ===== -->
+  <div id="fajitas" class="menu-section">
+    <div class="mb-8"><h2 class="font-headline text-3xl md:text-4xl font-black text-on-surface">Fajitas</h2><p class="text-on-surface-variant mt-2">Served sizzling with peppers, onions, and warm tortillas.</p></div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="flex gap-4 bg-surface-container-low p-5 rounded-2xl hover:bg-surface-container-high transition-colors group">
+        <img class="w-24 h-24 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnHX1Pd8CFNqczxHyjOaoAxXwOSMtcyiBzvSBzrVVGtaqpsW4joim02bDA6XJQBkmSPTpAlLKm9AIhxIDtvcYgmwQF0ahuULFYzZ8-ClM_38-rZKTeMkohlNzNup1PDCVXJKmoC5UKyZ9k6n11yiIUK4aiEzKPE83dDmL3D8sJDROkNcMRnDuc8JA7_6JXVE8K35c-CVX2CPilbGx-3SeqYuiyFIYn2foQEVrwCHyjUbfUxDAL7hePkIq-6Bfq_cKHsxStUZTSSYA" alt="Steak Fajitas"/>
+        <div class="flex-grow min-w-0">
+          <div class="flex justify-between items-start gap-2 mb-1">
+            <h3 class="font-headline font-bold text-lg text-on-surface">Steak Fajitas</h3>
+            <span class="text-primary font-black shrink-0">$24</span>
+          </div>
+          <p class="text-on-surface-variant text-sm leading-relaxed mb-2">Marinated skirt steak grilled over mesquite. Served with guacamole, pico, and sour cream.</p>
+          <div class="flex gap-2"><span class="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold rounded-full">Most Popular</span></div>
+        </div>
+      </div>
+      <div class="flex gap-4 bg-surface-container-low p-5 rounded-2xl hover:bg-surface-container-high transition-colors group">
+        <img class="w-24 h-24 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuDWVs0imVkg2ly_Lo0OKnBNyr_5H4FQ3dlwyLL06JqqaWD9KothBZSDquJpw1kyLyeOc4cs3nhkkuHg98ualV5Rqo5hVUUjhhL7zEnTXu0bNfnIZw1VXTZ0K1aco1Eb19UXyuG4kH6FEDgd0jJEOtxwWS-Et9gi_I6UruuFD_UNM4b7Nyqpobecqrql9TuC_nYJkb5_M1Jm9cEuXjA-gp00i9iFNdMI1TQZLMKcvt58qxdE7avUmVVeL8UqzeS-HuQyHtA6dL4zQ" alt="Shrimp Fajitas"/>
+        <div class="flex-grow min-w-0">
+          <div class="flex justify-between items-start gap-2 mb-1">
+            <h3 class="font-headline font-bold text-lg text-on-surface">Mesquite Shrimp Fajitas</h3>
+            <span class="text-primary font-black shrink-0">$22</span>
+          </div>
+          <p class="text-on-surface-variant text-sm leading-relaxed">Jumbo Gulf shrimp sizzled with bell peppers, onions, and our house spice blend.</p>
+        </div>
+      </div>
+      <div class="flex gap-4 bg-surface-container-low p-5 rounded-2xl hover:bg-surface-container-high transition-colors group">
+        <img class="w-24 h-24 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdPRt-aa7qidCrmfeZyUWiTj_mBw9ZEdW1wFM26a6ffvtajHRQwAqh0a0vGDV3f04KnFb7mvgb_gDrpCN0u4siRwMn-Ck8od5rI5tldOCJESQsl1cuQ5XF4t7xnnOeuhH6DZBHpV8JrepQpUuq_I7kDOA0kl7yWMKzO95rpiyBM3-rNs_AxZLq-adPF_y8nUuHHTgEzyf5Yw0il0cqnqiHjU8_xkASZlzEAbgmY95tl-5t5oGPaadNpkCpXMNyMTgeXxhHyFcAZcI" alt="Chicken Fajitas"/>
+        <div class="flex-grow min-w-0">
+          <div class="flex justify-between items-start gap-2 mb-1">
+            <h3 class="font-headline font-bold text-lg text-on-surface">Chicken Fajitas</h3>
+            <span class="text-primary font-black shrink-0">$20</span>
+          </div>
+          <p class="text-on-surface-variant text-sm leading-relaxed">Citrus-marinated chicken breast with charred peppers and caramelized onions.</p>
+        </div>
+      </div>
+      <div class="flex gap-4 bg-surface-container-low p-5 rounded-2xl hover:bg-surface-container-high transition-colors group">
+        <img class="w-24 h-24 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxYBcf6F7cj5dREGgDLsSt48_3LNw1bf5pfhkXk0DUH70MN9Qbbrq0mcz4_iD5K3o4zUFYUM3SySKP8MKTFuqzH1Nyl4iw8-wzUmaOh0hZBZoxpAcBovSh-qz4k4nf8KdyeJEF32e5zXfFlsDGl_qV-g3cDo45s-KKp3GQEjYsqgtNWGTBIFuQJltzQX1V8DeMzogOhv-AtQ26Bg60PuvTxGrxMADns0HSl81nWORAnNf1-z2eH0RhInapRO8on2MMZRxC3Gv7CxE" alt="Mix Fajitas"/>
+        <div class="flex-grow min-w-0">
+          <div class="flex justify-between items-start gap-2 mb-1">
+            <h3 class="font-headline font-bold text-lg text-on-surface">Mixed Fajita Platter</h3>
+            <span class="text-primary font-black shrink-0">$28</span>
+          </div>
+          <p class="text-on-surface-variant text-sm leading-relaxed">Steak, chicken, and shrimp all on one sizzling platter. The ultimate fajita experience.</p>
+          <div class="flex gap-2 mt-2"><span class="px-2 py-0.5 bg-secondary-container/30 text-secondary text-[10px] font-bold rounded-full">Feeds 2</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== BURRITOS ===== -->
+  <div id="burritos" class="menu-section">
+    <div class="mb-8"><h2 class="font-headline text-3xl md:text-4xl font-black text-on-surface">Burritos</h2><p class="text-on-surface-variant mt-2">Packed and pressed in a warm flour tortilla.</p></div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="flex gap-4 bg-surface-container-low p-5 rounded-2xl hover:bg-surface-container-high transition-colors group">
+        <img class="w-24 h-24 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-Et5sFaAz2r9UeIj1MYJE6lETkUSP0owPF6S3B_i3LjfFx3Mx1yrJJEx23c1menPI9WaH70fBx3CAy7oIfoY4e3qj_c8-7JnLWAEUCnda6h1qItHmpOYAYFL8TYxnqd9uc02o0NGgRd74HH-K5hzEI9absGcPUw__FNvIRUyQiLauABpQmCCG3U_oEykwRQIE2VLm8NwATFk0un0ZyqwrH_xpssIuBSZ9ajyBRWQ3gDi59P2K4mO8dflG6bUxmA7CqSqUR6wka6E" alt="Grande Burrito"/>
+        <div class="flex-grow min-w-0">
+          <div class="flex justify-between items-start gap-2 mb-1">
+            <h3 class="font-headline font-bold text-lg text-on-surface">The Grande Burrito</h3>
+            <span class="text-primary font-black shrink-0">$16</span>
+          </div>
+          <p class="text-on-surface-variant text-sm leading-relaxed mb-2">Loaded with choice of protein, rice, charro beans, cheese, guacamole, and salsa roja.</p>
+          <div class="flex gap-2"><span class="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold rounded-full">Bestseller</span></div>
+        </div>
+      </div>
+      <div class="flex gap-4 bg-surface-container-low p-5 rounded-2xl hover:bg-surface-container-high transition-colors group">
+        <img class="w-24 h-24 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRV_46yTBLkKZM9VuYHMKY_Z4Ru5FkUXDNEiHA1sThub80uJcbZMjHzi-lAdX5TXx-q4tcxk7TThBDFGWlT7KcZ5di1JtTE9FFW9qKsDLzE3L1PcYPWrDskKIIwukU06VvifnjvFsdz7xxBm8X_aANgF7anJymI34gnisfuOdac9dkiPq81kM5rxHSSku9C7fb6jAZHRSmz0Cm23sVxbxna8ZzVcdEKNsCvv1Sn5d8wrrS0dhHlgCiWj6kbp9Z854iixzaBGfg2_Y" alt="Wet Burrito"/>
+        <div class="flex-grow min-w-0">
+          <div class="flex justify-between items-start gap-2 mb-1">
+            <h3 class="font-headline font-bold text-lg text-on-surface">Wet Burrito</h3>
+            <span class="text-primary font-black shrink-0">$17</span>
+          </div>
+          <p class="text-on-surface-variant text-sm leading-relaxed">Our Grande Burrito smothered in red chili gravy and melted cheddar. Fork-and-knife territory.</p>
+        </div>
+      </div>
+      <div class="flex gap-4 bg-surface-container-low p-5 rounded-2xl hover:bg-surface-container-high transition-colors group">
+        <img class="w-24 h-24 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArLqaKcEFuP6XRr9MSoAfu-SU5wPzVboKNkePvepLgG714QJxUYsiCkFIQgfkRalxEbFRmePct1YnfW2V7tQAcsh0AXHfn8vN1MV65Lu5im2xrWEzeaAfhKnE2jNTjdx3S-M6OvTDs1cM1mmr9U-O9uQQD2GFxVXWHaYamjyXKOpwX9YO6a6MMVmf4C-m45fYPdFOAxXhlyAk2uYwepsynK4gvNUSobroT6197g4jQmEq8QCf4hlKADLJGq_UsDjlqDYj_ozAI6nY" alt="Veggie Burrito"/>
+        <div class="flex-grow min-w-0">
+          <div class="flex justify-between items-start gap-2 mb-1">
+            <h3 class="font-headline font-bold text-lg text-on-surface">Veggie Power Burrito</h3>
+            <span class="text-primary font-black shrink-0">$14</span>
+          </div>
+          <p class="text-on-surface-variant text-sm leading-relaxed">Roasted sweet potato, black beans, corn, avocado, and chipotle rice.</p>
+          <div class="flex gap-2 mt-2"><span class="px-2 py-0.5 bg-tertiary-container/40 text-tertiary text-[10px] font-bold rounded-full">Vegan</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== DRINKS ===== -->
+  <div id="drinks" class="menu-section">
+    <div class="mb-8"><h2 class="font-headline text-3xl md:text-4xl font-black text-on-surface">Drinks</h2><p class="text-on-surface-variant mt-2">Handcrafted cocktails, cold beers, and fresh agua frescas.</p></div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="flex gap-4 bg-surface-container-low p-5 rounded-2xl hover:bg-surface-container-high transition-colors group">
+        <img class="w-24 h-24 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnfRgywjhE_1H1fVyMeLAROySLdWaGe4D5PxuyxaxwSrnAcCOCrLNqx4zGhdhU0KrgiPEUpln3Thcyx0cVX0sQr1oMBn-qzCduc7STWduXnyBsRIliHEeBJ8QZQa5AKxU53-3KXt1Vy1gT1IhWBYMgY8EmWpWyZQfUkH5vTRjTDRIlGUC9a98OfniyyyQ8-LQ3sKLM-9_RsBIZBq_3gsfUiFf4CyjSot_19TX6l6aV62cajZPS6eDjjnkhcsytBXWX0E5m-q2irRY" alt="Margarita"/>
+        <div class="flex-grow min-w-0">
+          <div class="flex justify-between items-start gap-2 mb-1">
+            <h3 class="font-headline font-bold text-lg text-on-surface">House Margarita</h3>
+            <span class="text-primary font-black shrink-0">$12</span>
+          </div>
+          <p class="text-on-surface-variant text-sm leading-relaxed mb-2">Fresh-squeezed lime, Olmeca Silver, triple sec, and a salted rim. Rocks or frozen.</p>
+          <div class="flex gap-2"><span class="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold rounded-full">Bestseller</span></div>
+        </div>
+      </div>
+      <div class="flex gap-4 bg-surface-container-low p-5 rounded-2xl hover:bg-surface-container-high transition-colors group">
+        <img class="w-24 h-24 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3w8Pr1VncuTjckWuz3ikPmZvAoO5XYH4auoDb85ZRARMq1-0nOFBXHRXpnvZshgjK2zqJDsjSEG5bIX-lPpz9lBKvbyhwXZn6EKBzgzvm-J2NabmsTd5dxatMphEgFwnxosLwvP8Ui9ZvmORyli-_eJvBzmrhHr4WdK0AFPZYQ9CJ6aOr-KYZfKMHZzYJ-wnoOnwZQn0pEsfqZMHBFjlMUUvov2rehzNbS78U5FIPypbk5rSyGRt-ON46J-HnGKr08YEkcFpPCJQ" alt="Frozen Margarita"/>
+        <div class="flex-grow min-w-0">
+          <div class="flex justify-between items-start gap-2 mb-1">
+            <h3 class="font-headline font-bold text-lg text-on-surface">Strawberry Margarita</h3>
+            <span class="text-primary font-black shrink-0">$13</span>
+          </div>
+          <p class="text-on-surface-variant text-sm leading-relaxed">Blended with fresh strawberries and a hint of jalapeño for a sweet-heat finish.</p>
+        </div>
+      </div>
+      <div class="flex gap-4 bg-surface-container-low p-5 rounded-2xl hover:bg-surface-container-high transition-colors group">
+        <img class="w-24 h-24 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_7qttOZl1K3RYEH_ygEJ5k5GczsALfwD_M1Ie0_DOPwajdJWSiOK2hyMA41fnD02O-aVTkRNZ0fxC7V0DBeq5TSSENRP-gz2lO8C8vxEUAIKeTJZn82aDvy127UY1atOkXU1ldGjbzrgqyiERLE82aDViYOoJfANTcU7qALWhoRg1wLvIWeqBnm4XERZ0Ayu7T7CtmvlcZaSV-TQ10y9uTiP1fYy2ebKIcpp2i8W-bWewY53MVZQCrAIgBGLXwSxEJBfvKZmRDZs" alt="Happy Hour Drinks"/>
+        <div class="flex-grow min-w-0">
+          <div class="flex justify-between items-start gap-2 mb-1">
+            <h3 class="font-headline font-bold text-lg text-on-surface">Michelada</h3>
+            <span class="text-primary font-black shrink-0">$10</span>
+          </div>
+          <p class="text-on-surface-variant text-sm leading-relaxed">Ice-cold Modelo with lime, Worcestershire, hot sauce, and a chamoy rim.</p>
+        </div>
+      </div>
+      <div class="flex gap-4 bg-surface-container-low p-5 rounded-2xl hover:bg-surface-container-high transition-colors group">
+        <img class="w-24 h-24 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArLqaKcEFuP6XRr9MSoAfu-SU5wPzVboKNkePvepLgG714QJxUYsiCkFIQgfkRalxEbFRmePct1YnfW2V7tQAcsh0AXHfn8vN1MV65Lu5im2xrWEzeaAfhKnE2jNTjdx3S-M6OvTDs1cM1mmr9U-O9uQQD2GFxVXWHaYamjyXKOpwX9YO6a6MMVmf4C-m45fYPdFOAxXhlyAk2uYwepsynK4gvNUSobroT6197g4jQmEq8QCf4hlKADLJGq_UsDjlqDYj_ozAI6nY" alt="Agua Fresca"/>
+        <div class="flex-grow min-w-0">
+          <div class="flex justify-between items-start gap-2 mb-1">
+            <h3 class="font-headline font-bold text-lg text-on-surface">Agua Fresca</h3>
+            <span class="text-primary font-black shrink-0">$4</span>
+          </div>
+          <p class="text-on-surface-variant text-sm leading-relaxed mb-2">Daily rotating flavors: hibiscus, cucumber-lime, or tamarind. Non-alcoholic.</p>
+          <div class="flex gap-2"><span class="px-2 py-0.5 bg-tertiary-container/40 text-tertiary text-[10px] font-bold rounded-full">Non-alcoholic</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== DESSERTS ===== -->
+  <div id="desserts" class="menu-section">
+    <div class="mb-8"><h2 class="font-headline text-3xl md:text-4xl font-black text-on-surface">Desserts</h2><p class="text-on-surface-variant mt-2">End on a sweet note.</p></div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="flex gap-4 bg-surface-container-low p-5 rounded-2xl hover:bg-surface-container-high transition-colors group">
+        <img class="w-24 h-24 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWQzCasNNhFrbO3TeF6dOrYAh4ngh4p2WIvEmnZ8rGYTFjaryHi6s7FG2UUTPDIUBbwG-NzbfYYNWmmKwyVu9RS4TkiPs2GzSf3SvMZbKT5Be0QMU58f-43Lj8-4mrqpPIE4RpHjOwppKNGtKOL7tMpPwhGn9KruYDUCLX0EOQMbuiT9hKr_ADcO-U0pUy9bAzEQmCxSU5Ea-OHfdRmRpuhHPc2-ZW5FSuT5TW7TpZaJbHZbF1y9gtlMMpbLbG5k17Q2RJ-Y_Xlmg" alt="Churros"/>
+        <div class="flex-grow min-w-0">
+          <div class="flex justify-between items-start gap-2 mb-1">
+            <h3 class="font-headline font-bold text-lg text-on-surface">Cinnamon Churros</h3>
+            <span class="text-primary font-black shrink-0">$8</span>
+          </div>
+          <p class="text-on-surface-variant text-sm leading-relaxed mb-2">Freshly fried and dusted with cinnamon sugar. Served with spicy Mexican chocolate dip.</p>
+          <div class="flex gap-2"><span class="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold rounded-full">Bestseller</span></div>
+        </div>
+      </div>
+      <div class="flex gap-4 bg-surface-container-low p-5 rounded-2xl hover:bg-surface-container-high transition-colors group">
+        <img class="w-24 h-24 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsPXNidGNhJMRSlGprFH9hviCEgl7LThwnzeUk2AGY4SXb9NLkm-EMNnWmw3TXE3phki0U1VJeOYd8SLNVmj4ubS2rkxnYPbCYgsrAbv7tg0ujtms17BuHmx9vZvgSwTcsRsZgDmCYZ421kFgisL8s3CHZYZr3kZqSRLin3PAw2VNHQ8ebx0c6P1foKLgvHwfixbvXP1qPzfMqNUGOg46CVa7c_Kzjqt6M5cIpIEVTbydBPLG9cm0pHwG4LUTfVXfjdL_7-5bsZAY" alt="Tres Leches"/>
+        <div class="flex-grow min-w-0">
+          <div class="flex justify-between items-start gap-2 mb-1">
+            <h3 class="font-headline font-bold text-lg text-on-surface">Tres Leches Cake</h3>
+            <span class="text-primary font-black shrink-0">$9</span>
+          </div>
+          <p class="text-on-surface-variant text-sm leading-relaxed">Milk-soaked sponge cake with fresh whipped cream and a dusting of cinnamon.</p>
+        </div>
+      </div>
+      <div class="flex gap-4 bg-surface-container-low p-5 rounded-2xl hover:bg-surface-container-high transition-colors group">
+        <img class="w-24 h-24 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqQVr7jPu7JwDYRgeyj14lIdUkG4cj8pbUvP24kky3v7a7__i3D7vXz2dFUbvwges9AZlmW8-bem3ErNJ_-tnpUys8PnGpATYI5WUiK_7_CYZO5Jwlkv87E40TxuXUYTVauGi6VkbCcbiIhK9iRRy56snh2H1slkMlDvnDlXvuK8-V5HH9l3oXFQAaTexEboOMinb9Tk6xmwfoZx2pOMqfYhRFuVcZ5Q7tkw0iOccpD_hBpz2-Y7glwgpI8SsNPB44ejMI4Tx0CtI" alt="Flan"/>
+        <div class="flex-grow min-w-0">
+          <div class="flex justify-between items-start gap-2 mb-1">
+            <h3 class="font-headline font-bold text-lg text-on-surface">Caramel Flan</h3>
+            <span class="text-primary font-black shrink-0">$7</span>
+          </div>
+          <p class="text-on-surface-variant text-sm leading-relaxed">Classic Mexican flan with a golden caramel sauce and a side of candied pecans.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end max-w container -->
+
+<!-- Order CTA -->
+<section class="py-12 bg-surface-container-low">
+  <div class="max-w-xl mx-auto px-6 text-center">
+    <h3 class="font-headline text-2xl font-black text-on-surface mb-4">Ready to Order?</h3>
+    <p class="text-on-surface-variant mb-6">Order online for pickup or delivery, or reserve a table.</p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="reservations.html" class="bg-primary text-on-primary px-8 py-3 rounded-xl font-bold hover:bg-primary-container transition-all">Reserve a Table</a>
+      <a href="catering.html" class="bg-surface text-on-surface border border-outline-variant px-8 py-3 rounded-xl font-bold hover:bg-surface-container transition-all">Catering Inquiry</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-surface-container-low border-t border-outline-variant/20">
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-8 px-8 md:px-12 py-14 max-w-7xl mx-auto">
+    <div class="col-span-2 md:col-span-1">
+      <div class="font-headline text-2xl font-black text-primary mb-3">Dos Charros</div>
+      <p class="text-on-surface-variant text-sm leading-relaxed">Hand-crafted TexMex excellence in the heart of Texas.</p>
+    </div>
+    <div>
+      <h4 class="font-bold text-primary uppercase tracking-widest text-xs mb-5">Explore</h4>
+      <ul class="space-y-3 text-sm">
+        <li><a href="menu.html" class="text-primary font-bold">Full Menu</a></li>
+        <li><a href="catering.html" class="text-on-surface-variant hover:text-primary transition-colors">Catering</a></li>
+        <li><a href="reservations.html" class="text-on-surface-variant hover:text-primary transition-colors">Reservations</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-bold text-primary uppercase tracking-widest text-xs mb-5">Company</h4>
+      <ul class="space-y-3 text-sm">
+        <li><a href="about.html" class="text-on-surface-variant hover:text-primary transition-colors">Our Story</a></li>
+        <li><a href="#" class="text-on-surface-variant hover:text-primary transition-colors">Careers</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-bold text-primary uppercase tracking-widest text-xs mb-5">Legal</h4>
+      <ul class="space-y-3 text-sm">
+        <li><a href="#" class="text-on-surface-variant hover:text-primary transition-colors">Privacy Policy</a></li>
+        <li><a href="#" class="text-on-surface-variant hover:text-primary transition-colors">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-outline-variant/20 px-8 md:px-12 py-6 flex justify-between items-center max-w-7xl mx-auto">
+    <p class="text-on-surface-variant text-xs">© 2024 Dos Charros TexMex. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="md:hidden fixed bottom-0 w-full bg-surface/90 backdrop-blur-xl z-50 px-4 py-2 flex justify-between items-center shadow-[0_-4px_16px_rgba(0,0,0,0.06)] border-t border-outline-variant/20">
+  <a href="index.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant min-w-0">
+    <span class="material-symbols-outlined text-xl">home</span>
+    <span class="text-[9px] uppercase tracking-tighter font-bold">Home</span>
+  </a>
+  <a href="menu.html" class="flex flex-col items-center gap-0.5 text-primary min-w-0">
+    <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">restaurant_menu</span>
+    <span class="text-[9px] uppercase tracking-tighter font-bold">Menu</span>
+  </a>
+  <div class="relative -mt-8">
+    <a href="reservations.html" class="w-14 h-14 bg-primary rounded-full shadow-2xl flex items-center justify-center text-white">
+      <span class="material-symbols-outlined text-2xl">shopping_basket</span>
+    </a>
+  </div>
+  <a href="reservations.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant min-w-0">
+    <span class="material-symbols-outlined text-xl">event_seat</span>
+    <span class="text-[9px] uppercase tracking-tighter font-bold">Book</span>
+  </a>
+  <a href="about.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant min-w-0">
+    <span class="material-symbols-outlined text-xl">info</span>
+    <span class="text-[9px] uppercase tracking-tighter font-bold">About</span>
+  </a>
+</nav>
+<div class="md:hidden h-16"></div>
+
+<script>
+  // Mobile menu
+  document.getElementById('mobile-menu-btn').addEventListener('click', () => { document.getElementById('mobile-menu').classList.remove('hidden'); document.body.style.overflow = 'hidden'; });
+  document.getElementById('close-menu-btn').addEventListener('click', () => { document.getElementById('mobile-menu').classList.add('hidden'); document.body.style.overflow = ''; });
+
+  // Category tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('active', 'bg-primary', 'text-white');
+        b.classList.add('bg-surface-container', 'text-on-surface');
+      });
+      btn.classList.add('active', 'bg-primary', 'text-white');
+      btn.classList.remove('bg-surface-container', 'text-on-surface');
+      document.querySelectorAll('.menu-section').forEach(s => s.classList.remove('active'));
+      document.getElementById(btn.dataset.target).classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

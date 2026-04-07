@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Our Story | Dos Charros TexMex</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Plus+Jakarta Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#93000b", "primary-container": "#b91c1c", "on-primary": "#ffffff",
+        "on-primary-container": "#ffcdc7", "secondary": "#904d00", "secondary-container": "#fe932c",
+        "on-secondary": "#ffffff", "on-secondary-container": "#663500",
+        "tertiary": "#005223", "tertiary-container": "#006d30", "on-tertiary": "#ffffff",
+        "surface": "#fdf9e9", "surface-container-lowest": "#ffffff", "surface-container-low": "#f8f4e4",
+        "surface-container": "#f2eede", "surface-container-high": "#ece8d9",
+        "surface-container-highest": "#e6e3d3", "on-surface": "#1c1c13", "on-surface-variant": "#5b403d",
+        "background": "#fdf9e9", "inverse-surface": "#323126", "inverse-on-surface": "#f5f1e1",
+        "outline": "#8f6f6c", "outline-variant": "#e4beb9"
+      },
+      borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+      fontFamily: { "headline": ["Noto Serif", "serif"], "body": ["Plus Jakarta Sans", "sans-serif"], "label": ["Plus Jakarta Sans", "sans-serif"] }
+    }
+  }
+}
+</script>
+<style>
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+  .glass-nav { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+</style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+
+<!-- NAV -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 glass-nav shadow-sm">
+  <div class="hidden md:flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
+    <a href="index.html" class="font-headline text-2xl font-black italic text-primary">Dos Charros</a>
+    <div class="flex gap-8 items-center font-label text-base">
+      <a href="menu.html" class="text-on-surface hover:text-primary transition-colors font-medium">Menu</a>
+      <a href="reservations.html" class="text-on-surface hover:text-primary transition-colors font-medium">Reservations</a>
+      <a href="catering.html" class="text-on-surface hover:text-primary transition-colors font-medium">Catering</a>
+      <a href="about.html" class="text-primary font-bold border-b-2 border-primary pb-0.5">About</a>
+    </div>
+    <a href="reservations.html" class="bg-primary text-on-primary px-6 py-2.5 rounded-xl font-bold hover:bg-primary-container transition-all shadow-md">Order Now</a>
+  </div>
+  <div class="flex md:hidden justify-between items-center px-4 h-16 bg-surface/80 glass-nav">
+    <button id="mobile-menu-btn" class="text-primary p-1"><span class="material-symbols-outlined">menu</span></button>
+    <a href="index.html" class="font-headline text-xl font-black text-primary">Dos Charros</a>
+    <a href="reservations.html" class="bg-primary-container text-on-primary-container px-4 py-1.5 rounded-full font-bold text-sm">Order</a>
+  </div>
+</nav>
+<div id="mobile-menu" class="fixed inset-0 z-[200] bg-surface flex flex-col p-8 gap-6 hidden">
+  <div class="flex justify-between items-center">
+    <span class="font-headline text-2xl font-black text-primary">Dos Charros</span>
+    <button id="close-menu-btn" class="text-on-surface"><span class="material-symbols-outlined text-3xl">close</span></button>
+  </div>
+  <nav class="flex flex-col gap-5 mt-6">
+    <a href="index.html" class="font-headline text-3xl font-black text-on-surface hover:text-primary transition-colors border-b border-outline-variant/20 pb-4">Home</a>
+    <a href="menu.html" class="font-headline text-3xl font-black text-on-surface hover:text-primary transition-colors border-b border-outline-variant/20 pb-4">Menu</a>
+    <a href="reservations.html" class="font-headline text-3xl font-black text-on-surface hover:text-primary transition-colors border-b border-outline-variant/20 pb-4">Reservations</a>
+    <a href="catering.html" class="font-headline text-3xl font-black text-on-surface hover:text-primary transition-colors border-b border-outline-variant/20 pb-4">Catering</a>
+    <a href="about.html" class="font-headline text-3xl font-black text-primary border-b border-outline-variant/20 pb-4">About</a>
+  </nav>
+  <div class="mt-auto"><a href="reservations.html" class="block w-full bg-primary text-on-primary py-4 rounded-xl font-bold text-xl text-center">Reserve a Table</a></div>
+</div>
+
+<main class="pt-16">
+
+<!-- HERO -->
+<section class="relative h-80 md:h-[520px] overflow-hidden">
+  <img class="w-full h-full object-cover brightness-40" src="https://images.pexels.com/photos/12983263/pexels-photo-12983263.jpeg" alt="Restaurant interior"/>
+  <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
+    <span class="text-secondary-container font-bold uppercase tracking-widest text-sm mb-3">Est. 1984 · Austin, Texas</span>
+    <h1 class="font-headline text-4xl md:text-6xl font-black text-white mb-4 leading-tight">Heritage in<br/>Every Handful</h1>
+    <p class="text-white/80 text-lg max-w-xl">Four decades of family recipes, hand-pressed tortillas, and a community that feels like home.</p>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<section class="bg-primary py-8 md:py-12">
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-6 px-8 max-w-5xl mx-auto text-center text-white">
+    <div>
+      <div class="font-headline text-3xl md:text-5xl font-black">40+</div>
+      <div class="text-white/70 text-sm uppercase tracking-wide mt-1">Years Serving Austin</div>
+    </div>
+    <div>
+      <div class="font-headline text-3xl md:text-5xl font-black">12k+</div>
+      <div class="text-white/70 text-sm uppercase tracking-wide mt-1">Happy Guests</div>
+    </div>
+    <div>
+      <div class="font-headline text-3xl md:text-5xl font-black">100%</div>
+      <div class="text-white/70 text-sm uppercase tracking-wide mt-1">Handmade Daily</div>
+    </div>
+    <div>
+      <div class="font-headline text-3xl md:text-5xl font-black">3</div>
+      <div class="text-white/70 text-sm uppercase tracking-wide mt-1">Generations</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDING STORY -->
+<section class="px-6 md:px-12 py-20 md:py-28 max-w-7xl mx-auto">
+  <div class="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+    <!-- Image bleeds left on desktop -->
+    <div class="relative order-2 md:order-1">
+      <div class="absolute -inset-4 bg-surface-container-low rounded-3xl -z-10 hidden md:block"></div>
+      <img class="w-full h-72 md:h-[480px] object-cover rounded-2xl shadow-lg" src="https://images.squarespace-cdn.com/content/v1/678ae3680455645f0f1954ef/40b37156-ef7e-44f5-b18d-34f5ad4aa556/IMG_1951.jpg" alt="Eduardo and Maria, founders"/>
+      <!-- Offset label card -->
+      <div class="absolute -bottom-4 -right-4 md:-right-8 bg-secondary-container rounded-2xl px-5 py-3 shadow-lg">
+        <p class="font-headline font-black text-on-secondary-container text-sm leading-tight">Eduardo &amp; Maria<br/>Reyes, 1984</p>
+      </div>
+    </div>
+    <div class="order-1 md:order-2">
+      <span class="text-secondary font-bold uppercase tracking-widest text-xs">Our Founding Story</span>
+      <h2 class="font-headline text-3xl md:text-5xl font-black mt-3 mb-6 leading-tight">More Than a Meal —<br/>It's Family</h2>
+      <p class="text-on-surface-variant leading-relaxed mb-5">In 1984, Eduardo and Maria Reyes arrived in Austin with two suitcases, a handwritten recipe book, and a dream. They opened Dos Charros in a 12-table storefront on South Congress, serving the same border-town recipes Eduardo's grandmother had perfected in Monterrey.</p>
+      <p class="text-on-surface-variant leading-relaxed mb-5">The tortillas were — and still are — pressed by hand every morning before the doors open. The chili used in every dish is roasted in-house from a blend of three dried peppers that Maria sources personally from the same farms in Oaxaca she visited as a child.</p>
+      <p class="text-on-surface-variant leading-relaxed">Today, their children and grandchildren work alongside the original crew. The menu has grown, but nothing has changed about the way we cook: slowly, carefully, with love for every ingredient and respect for the people at our tables.</p>
+    </div>
+  </div>
+</section>
+
+<!-- THE KITCHEN: CRAFT SECTION -->
+<section class="bg-surface-container-low py-20 md:py-28">
+  <div class="px-6 md:px-12 max-w-7xl mx-auto">
+    <div class="text-center mb-14">
+      <span class="text-secondary font-bold uppercase tracking-widest text-xs">Our Philosophy</span>
+      <h2 class="font-headline text-3xl md:text-4xl font-black mt-3">The Craft Behind Every Bite</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="bg-surface rounded-3xl p-8">
+        <span class="material-symbols-outlined text-primary text-4xl mb-4 block" style="font-variation-settings: 'FILL' 0, 'wght' 200;">grain</span>
+        <h3 class="font-headline text-xl font-black mb-3">Hand-Pressed Tortillas</h3>
+        <p class="text-on-surface-variant text-sm leading-relaxed">Every tortilla is pressed fresh each morning from masa we nixtamalize in-house using heirloom blue and white corn. No shortcuts, no freezer bags.</p>
+      </div>
+      <div class="bg-surface rounded-3xl p-8">
+        <span class="material-symbols-outlined text-primary text-4xl mb-4 block" style="font-variation-settings: 'FILL' 0, 'wght' 200;">local_fire_department</span>
+        <h3 class="font-headline text-xl font-black mb-3">Fire-Roasted Everything</h3>
+        <p class="text-on-surface-variant text-sm leading-relaxed">Our chilies, tomatoes, and tomatillos are charred directly over open flame. The smoke is part of the recipe — it can't be replicated in a can.</p>
+      </div>
+      <div class="bg-surface rounded-3xl p-8">
+        <span class="material-symbols-outlined text-primary text-4xl mb-4 block" style="font-variation-settings: 'FILL' 0, 'wght' 200;">park</span>
+        <h3 class="font-headline text-xl font-black mb-3">Locally Sourced Proteins</h3>
+        <p class="text-on-surface-variant text-sm leading-relaxed">Our beef and pork come from family ranches within 150 miles of Austin. We know the farmers by name — and they know how we like our brisket cut.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO GALLERY -->
+<section class="py-20 md:py-28 px-6 md:px-12 max-w-7xl mx-auto">
+  <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-12 gap-4">
+    <div>
+      <span class="text-secondary font-bold uppercase tracking-widest text-xs">Inside Dos Charros</span>
+      <h2 class="font-headline text-3xl md:text-4xl font-black mt-3">A Taste of the Space</h2>
+    </div>
+    <a href="reservations.html" class="text-primary font-bold flex items-center gap-1 hover:gap-2 transition-all text-sm self-start md:self-auto">Reserve a table <span class="material-symbols-outlined text-base">arrow_forward</span></a>
+  </div>
+  <!-- Asymmetric grid -->
+  <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+    <div class="col-span-2 md:col-span-1 row-span-2">
+      <img class="w-full h-56 md:h-full object-cover rounded-2xl" src="https://images.pexels.com/photos/941861/pexels-photo-941861.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Restaurant interior dining room"/>
+    </div>
+    <div>
+      <img class="w-full h-44 md:h-48 object-cover rounded-2xl" src="https://images.pexels.com/photos/32335667/pexels-photo-32335667.jpeg" alt="Food platter"/>
+    </div>
+    <div>
+      <img class="w-full h-44 md:h-48 object-cover rounded-2xl" src="https://images.pexels.com/photos/33614205/pexels-photo-33614205.jpeg" alt="Tacos close-up"/>
+    </div>
+    <div>
+      <img class="w-full h-44 md:h-48 object-cover rounded-2xl" src="https://images.pexels.com/photos/12181750/pexels-photo-12181750.jpeg" alt="Family at kitchen"/>
+    </div>
+    <div>
+      <img class="w-full h-44 md:h-48 object-cover rounded-2xl" src="https://images.pexels.com/photos/30591631/pexels-photo-30591631.jpeg" alt="Margaritas"/>
+    </div>
+  </div>
+</section>
+
+<!-- PRESS & RECOGNITION -->
+<section class="bg-inverse-surface py-16 md:py-24 px-6 md:px-12">
+  <div class="max-w-5xl mx-auto text-center mb-12">
+    <span class="text-secondary-container font-bold uppercase tracking-widest text-xs">Press &amp; Recognition</span>
+    <h2 class="font-headline text-3xl md:text-4xl font-black text-inverse-on-surface mt-3">What They're Saying</h2>
+  </div>
+  <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+    <div class="bg-inverse-on-surface/10 rounded-3xl p-8 text-inverse-on-surface">
+      <div class="flex gap-1 mb-4">
+        <span class="material-symbols-outlined text-secondary-container text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+        <span class="material-symbols-outlined text-secondary-container text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+        <span class="material-symbols-outlined text-secondary-container text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+        <span class="material-symbols-outlined text-secondary-container text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+        <span class="material-symbols-outlined text-secondary-container text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+      </div>
+      <p class="text-sm leading-relaxed mb-5 text-inverse-on-surface/80">"Dos Charros is the rare restaurant where tradition and ambition coexist on the same plate. The hand-pressed tortillas alone are worth the drive from anywhere in Texas."</p>
+      <div class="font-bold text-secondary-container text-sm uppercase tracking-wide">Austin American-Statesman</div>
+    </div>
+    <div class="bg-inverse-on-surface/10 rounded-3xl p-8 text-inverse-on-surface">
+      <div class="flex gap-1 mb-4">
+        <span class="material-symbols-outlined text-secondary-container text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+        <span class="material-symbols-outlined text-secondary-container text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+        <span class="material-symbols-outlined text-secondary-container text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+        <span class="material-symbols-outlined text-secondary-container text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+        <span class="material-symbols-outlined text-secondary-container text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+      </div>
+      <p class="text-sm leading-relaxed mb-5 text-inverse-on-surface/80">"Best TexMex in Austin — a bold claim that Dos Charros earns every night of the week. The Reyes family has built something that can't be replicated."</p>
+      <div class="font-bold text-secondary-container text-sm uppercase tracking-wide">Texas Monthly</div>
+    </div>
+    <div class="bg-inverse-on-surface/10 rounded-3xl p-8 text-inverse-on-surface">
+      <div class="flex gap-1 mb-4">
+        <span class="material-symbols-outlined text-secondary-container text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+        <span class="material-symbols-outlined text-secondary-container text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+        <span class="material-symbols-outlined text-secondary-container text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+        <span class="material-symbols-outlined text-secondary-container text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+        <span class="material-symbols-outlined text-secondary-container text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+      </div>
+      <p class="text-sm leading-relaxed mb-5 text-inverse-on-surface/80">"A James Beard semifinalist for a reason: this is TexMex with the soul of a grandmother's kitchen and the precision of a fine-dining kitchen."</p>
+      <div class="font-bold text-secondary-container text-sm uppercase tracking-wide">Eater Austin</div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="py-20 md:py-28 px-6 md:px-12 max-w-7xl mx-auto">
+  <div class="text-center mb-14">
+    <span class="text-secondary font-bold uppercase tracking-widest text-xs">The People Behind the Plates</span>
+    <h2 class="font-headline text-3xl md:text-4xl font-black mt-3">Meet the Family</h2>
+  </div>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+    <div class="text-center">
+      <div class="w-24 h-24 md:w-36 md:h-36 rounded-full overflow-hidden mx-auto mb-4 bg-surface-container">
+        <img class="w-full h-full object-cover" src="https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop" alt="Eduardo Reyes"/>
+      </div>
+      <h3 class="font-headline font-black text-base mb-0.5">Eduardo Reyes</h3>
+      <p class="text-on-surface-variant text-xs uppercase tracking-wide">Founder &amp; Pitmaster</p>
+    </div>
+    <div class="text-center">
+      <div class="w-24 h-24 md:w-36 md:h-36 rounded-full overflow-hidden mx-auto mb-4 bg-surface-container">
+        <img class="w-full h-full object-cover" src="https://images.pexels.com/photos/3807517/pexels-photo-3807517.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop" alt="Maria Reyes"/>
+      </div>
+      <h3 class="font-headline font-black text-base mb-0.5">Maria Reyes</h3>
+      <p class="text-on-surface-variant text-xs uppercase tracking-wide">Founder &amp; Head Chef</p>
+    </div>
+    <div class="text-center">
+      <div class="w-24 h-24 md:w-36 md:h-36 rounded-full overflow-hidden mx-auto mb-4 bg-surface-container">
+        <img class="w-full h-full object-cover" src="https://images.pexels.com/photos/887827/pexels-photo-887827.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop" alt="Carlos Reyes"/>
+      </div>
+      <h3 class="font-headline font-black text-base mb-0.5">Carlos Reyes</h3>
+      <p class="text-on-surface-variant text-xs uppercase tracking-wide">Executive Chef</p>
+    </div>
+    <div class="text-center">
+      <div class="w-24 h-24 md:w-36 md:h-36 rounded-full overflow-hidden mx-auto mb-4 bg-surface-container">
+        <img class="w-full h-full object-cover" src="https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop" alt="Sofia Reyes"/>
+      </div>
+      <h3 class="font-headline font-black text-base mb-0.5">Sofia Reyes</h3>
+      <p class="text-on-surface-variant text-xs uppercase tracking-wide">General Manager</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="bg-primary py-16 md:py-24 px-6 md:px-12 text-center">
+  <span class="text-on-primary-container/70 font-bold uppercase tracking-widest text-xs">Come See Us</span>
+  <h2 class="font-headline text-3xl md:text-5xl font-black text-white mt-3 mb-6">Your Table is Waiting</h2>
+  <p class="text-white/70 text-lg max-w-xl mx-auto mb-10">Whether it's date night, a family birthday, or just a Tuesday that calls for a great margarita — Dos Charros is your place.</p>
+  <div class="flex flex-col sm:flex-row gap-4 justify-center">
+    <a href="reservations.html" class="bg-white text-primary px-10 py-4 rounded-xl font-bold text-lg hover:bg-surface-container-low transition-all shadow-xl">Book a Table</a>
+    <a href="menu.html" class="border-2 border-white/40 text-white px-10 py-4 rounded-xl font-bold text-lg hover:bg-white/10 transition-all">View the Menu</a>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-surface-container-low border-t border-outline-variant/20">
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-8 px-8 md:px-12 py-14 max-w-7xl mx-auto">
+    <div class="col-span-2 md:col-span-1">
+      <div class="font-headline text-2xl font-black text-primary mb-3">Dos Charros</div>
+      <p class="text-on-surface-variant text-sm leading-relaxed">Hand-crafted TexMex excellence in the heart of Texas.</p>
+    </div>
+    <div><h4 class="font-bold text-primary uppercase tracking-widest text-xs mb-5">Explore</h4>
+      <ul class="space-y-3 text-sm">
+        <li><a href="menu.html" class="text-on-surface-variant hover:text-primary transition-colors">Full Menu</a></li>
+        <li><a href="catering.html" class="text-on-surface-variant hover:text-primary transition-colors">Catering</a></li>
+        <li><a href="reservations.html" class="text-on-surface-variant hover:text-primary transition-colors">Reservations</a></li>
+      </ul>
+    </div>
+    <div><h4 class="font-bold text-primary uppercase tracking-widest text-xs mb-5">Company</h4>
+      <ul class="space-y-3 text-sm">
+        <li><a href="about.html" class="text-primary font-bold">Our Story</a></li>
+        <li><a href="#" class="text-on-surface-variant hover:text-primary transition-colors">Careers</a></li>
+      </ul>
+    </div>
+    <div><h4 class="font-bold text-primary uppercase tracking-widest text-xs mb-5">Legal</h4>
+      <ul class="space-y-3 text-sm">
+        <li><a href="#" class="text-on-surface-variant hover:text-primary transition-colors">Privacy Policy</a></li>
+        <li><a href="#" class="text-on-surface-variant hover:text-primary transition-colors">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-outline-variant/20 px-8 md:px-12 py-6 max-w-7xl mx-auto">
+    <p class="text-on-surface-variant text-xs">© 2024 Dos Charros TexMex. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="md:hidden fixed bottom-0 w-full bg-surface/90 backdrop-blur-xl z-50 px-4 py-2 flex justify-between items-center shadow-[0_-4px_16px_rgba(0,0,0,0.06)] border-t border-outline-variant/20">
+  <a href="index.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant min-w-0"><span class="material-symbols-outlined text-xl">home</span><span class="text-[9px] uppercase tracking-tighter font-bold">Home</span></a>
+  <a href="menu.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant min-w-0"><span class="material-symbols-outlined text-xl">restaurant_menu</span><span class="text-[9px] uppercase tracking-tighter font-bold">Menu</span></a>
+  <div class="relative -mt-8"><a href="reservations.html" class="w-14 h-14 bg-primary rounded-full shadow-2xl flex items-center justify-center text-white"><span class="material-symbols-outlined text-2xl">shopping_basket</span></a></div>
+  <a href="reservations.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant min-w-0"><span class="material-symbols-outlined text-xl">event_seat</span><span class="text-[9px] uppercase tracking-tighter font-bold">Book</span></a>
+  <a href="about.html" class="flex flex-col items-center gap-0.5 text-primary min-w-0"><span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">info</span><span class="text-[9px] uppercase tracking-tighter font-bold">About</span></a>
+</nav>
+<div class="md:hidden h-16"></div>
+
+<script>
+  document.getElementById('mobile-menu-btn').addEventListener('click', () => { document.getElementById('mobile-menu').classList.remove('hidden'); document.body.style.overflow = 'hidden'; });
+  document.getElementById('close-menu-btn').addEventListener('click', () => { document.getElementById('mobile-menu').classList.add('hidden'); document.body.style.overflow = ''; });
+</script>
+</body>
+</html>

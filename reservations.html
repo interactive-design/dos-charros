@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reservations | Dos Charros TexMex</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#93000b", "primary-container": "#b91c1c", "on-primary": "#ffffff",
+        "on-primary-container": "#ffcdc7", "secondary": "#904d00", "secondary-container": "#fe932c",
+        "on-secondary": "#ffffff", "on-secondary-container": "#663500",
+        "tertiary": "#005223", "tertiary-container": "#006d30", "on-tertiary": "#ffffff",
+        "surface": "#fdf9e9", "surface-container-lowest": "#ffffff", "surface-container-low": "#f8f4e4",
+        "surface-container": "#f2eede", "surface-container-high": "#ece8d9",
+        "surface-container-highest": "#e6e3d3", "on-surface": "#1c1c13", "on-surface-variant": "#5b403d",
+        "background": "#fdf9e9", "inverse-surface": "#323126", "inverse-on-surface": "#f5f1e1",
+        "outline": "#8f6f6c", "outline-variant": "#e4beb9", "error": "#ba1a1a", "on-error": "#ffffff"
+      },
+      borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+      fontFamily: { "headline": ["Noto Serif", "serif"], "body": ["Plus Jakarta Sans", "sans-serif"], "label": ["Plus Jakarta Sans", "sans-serif"] }
+    }
+  }
+}
+</script>
+<style>
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+  .glass-nav { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+</style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+
+<!-- NAV -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 glass-nav shadow-sm">
+  <div class="hidden md:flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
+    <a href="index.html" class="font-headline text-2xl font-black italic text-primary">Dos Charros</a>
+    <div class="flex gap-8 items-center font-label text-base">
+      <a href="menu.html" class="text-on-surface hover:text-primary transition-colors font-medium">Menu</a>
+      <a href="reservations.html" class="text-primary font-bold border-b-2 border-primary pb-0.5">Reservations</a>
+      <a href="catering.html" class="text-on-surface hover:text-primary transition-colors font-medium">Catering</a>
+      <a href="about.html" class="text-on-surface hover:text-primary transition-colors font-medium">About</a>
+    </div>
+    <a href="reservations.html" class="bg-primary text-on-primary px-6 py-2.5 rounded-xl font-bold hover:bg-primary-container transition-all shadow-md">Order Now</a>
+  </div>
+  <div class="flex md:hidden justify-between items-center px-4 h-16 bg-surface/80 glass-nav">
+    <button id="mobile-menu-btn" class="text-primary p-1"><span class="material-symbols-outlined">menu</span></button>
+    <a href="index.html" class="font-headline text-xl font-black text-primary">Dos Charros</a>
+    <span class="bg-primary-container text-on-primary-container px-4 py-1.5 rounded-full font-bold text-sm">Book</span>
+  </div>
+</nav>
+<div id="mobile-menu" class="fixed inset-0 z-[200] bg-surface flex flex-col p-8 gap-6 hidden">
+  <div class="flex justify-between items-center">
+    <span class="font-headline text-2xl font-black text-primary">Dos Charros</span>
+    <button id="close-menu-btn" class="text-on-surface"><span class="material-symbols-outlined text-3xl">close</span></button>
+  </div>
+  <nav class="flex flex-col gap-5 mt-6">
+    <a href="index.html" class="font-headline text-3xl font-black text-on-surface hover:text-primary transition-colors border-b border-outline-variant/20 pb-4">Home</a>
+    <a href="menu.html" class="font-headline text-3xl font-black text-on-surface hover:text-primary transition-colors border-b border-outline-variant/20 pb-4">Menu</a>
+    <a href="reservations.html" class="font-headline text-3xl font-black text-primary border-b border-outline-variant/20 pb-4">Reservations</a>
+    <a href="catering.html" class="font-headline text-3xl font-black text-on-surface hover:text-primary transition-colors border-b border-outline-variant/20 pb-4">Catering</a>
+    <a href="about.html" class="font-headline text-3xl font-black text-on-surface hover:text-primary transition-colors border-b border-outline-variant/20 pb-4">About</a>
+  </nav>
+  <div class="mt-auto"><a href="reservations.html" class="block w-full bg-primary text-on-primary py-4 rounded-xl font-bold text-xl text-center">Reserve a Table</a></div>
+</div>
+
+<main class="pt-16">
+
+<!-- HERO -->
+<section class="relative h-56 md:h-72 overflow-hidden">
+  <img class="w-full h-full object-cover brightness-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTjEc_QVzo1iFSRv8DXjekZFyYfscJq6CFlM4TEn9w1wrrtJ-Ei6Snvk-RimUy-sRUko1TBL-FVs_J4EjA0Fpg5OlUZoVADSlvHUnzsERQs8YdinuledZgSx15BiMIG5jNHiaCRUyEO-00FUWfH-8w4AATNHHa3VBq6E0k_x2P3BlsQdq71QHXiW73VEaDb3zvi0LXqK4zXJ5hBp7s8cnszCTcL8XuyT-tqTL25_is2m3v6dArZGabIuKs4yE6u_y3ODEf-x-OxOY" alt="Restaurant interior"/>
+  <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
+    <span class="text-secondary-container font-bold uppercase tracking-widest text-sm mb-2">Secure Your Seat</span>
+    <h1 class="font-headline text-4xl md:text-6xl font-black text-white">Reservations</h1>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<section class="py-12 md:py-20">
+  <div class="max-w-7xl mx-auto px-6 md:px-8 grid lg:grid-cols-5 gap-12 items-start">
+
+    <!-- FORM (3 cols) -->
+    <div class="lg:col-span-3">
+      <h2 class="font-headline text-3xl font-black text-on-surface mb-2">Book a Table</h2>
+      <p class="text-on-surface-variant mb-8">Fill out the form below and we'll confirm your reservation within 1 hour.</p>
+
+      <form class="space-y-5 bg-surface rounded-3xl p-8 shadow-lg border border-outline-variant/20" onsubmit="handleSubmit(event)">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-xs font-bold text-on-surface-variant mb-2 uppercase tracking-wide">First Name</label>
+            <input class="w-full bg-surface-container-high border-none rounded-xl p-4 focus:ring-2 focus:ring-primary" placeholder="Juan" type="text" required/>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-on-surface-variant mb-2 uppercase tracking-wide">Last Name</label>
+            <input class="w-full bg-surface-container-high border-none rounded-xl p-4 focus:ring-2 focus:ring-primary" placeholder="Charro" type="text" required/>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-xs font-bold text-on-surface-variant mb-2 uppercase tracking-wide">Email</label>
+            <input class="w-full bg-surface-container-high border-none rounded-xl p-4 focus:ring-2 focus:ring-primary" placeholder="you@example.com" type="email" required/>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-on-surface-variant mb-2 uppercase tracking-wide">Phone</label>
+            <input class="w-full bg-surface-container-high border-none rounded-xl p-4 focus:ring-2 focus:ring-primary" placeholder="(555) 000-0000" type="tel" required/>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div>
+            <label class="block text-xs font-bold text-on-surface-variant mb-2 uppercase tracking-wide">Date</label>
+            <input class="w-full bg-surface-container-high border-none rounded-xl p-4 focus:ring-2 focus:ring-primary" type="date" required/>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-on-surface-variant mb-2 uppercase tracking-wide">Time</label>
+            <select class="w-full bg-surface-container-high border-none rounded-xl p-4 focus:ring-2 focus:ring-primary" required>
+              <option value="">Select...</option>
+              <option>11:00 AM</option><option>12:00 PM</option><option>1:00 PM</option>
+              <option>5:00 PM</option><option>6:00 PM</option><option>7:00 PM</option>
+              <option>8:00 PM</option><option>9:00 PM</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-on-surface-variant mb-2 uppercase tracking-wide">Party Size</label>
+            <select class="w-full bg-surface-container-high border-none rounded-xl p-4 focus:ring-2 focus:ring-primary" required>
+              <option>1 Guest</option><option selected>2 Guests</option><option>3 Guests</option>
+              <option>4 Guests</option><option>5 Guests</option><option>6 Guests</option>
+              <option>7–10 Guests</option><option>11+ Guests (call us)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-on-surface-variant mb-2 uppercase tracking-wide">Occasion (optional)</label>
+          <select class="w-full bg-surface-container-high border-none rounded-xl p-4 focus:ring-2 focus:ring-primary">
+            <option value="">None</option>
+            <option>Birthday</option><option>Anniversary</option><option>Date Night</option>
+            <option>Business Dinner</option><option>Family Gathering</option><option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-on-surface-variant mb-2 uppercase tracking-wide">Special Requests</label>
+          <textarea class="w-full bg-surface-container-high border-none rounded-xl p-4 focus:ring-2 focus:ring-primary h-28 resize-none" placeholder="Allergies, high chair, window seat, accessibility needs..."></textarea>
+        </div>
+        <div class="flex items-start gap-3">
+          <input class="mt-1 rounded text-primary focus:ring-primary" id="sms" type="checkbox"/>
+          <label class="text-sm text-on-surface-variant leading-relaxed" for="sms">Send me a confirmation and reminder via SMS. Msg &amp; data rates may apply.</label>
+        </div>
+        <button class="w-full bg-primary text-on-primary py-4 rounded-xl font-bold text-xl hover:bg-primary-container transition-all shadow-lg" type="submit">Confirm Reservation</button>
+      </form>
+
+      <!-- Success state (hidden by default) -->
+      <div id="success-msg" class="hidden bg-tertiary/10 border border-tertiary/30 rounded-3xl p-10 text-center mt-6">
+        <span class="material-symbols-outlined text-tertiary text-5xl mb-4 block" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+        <h3 class="font-headline text-2xl font-black text-on-surface mb-2">You're on the list!</h3>
+        <p class="text-on-surface-variant">We'll send a confirmation to your email and phone shortly. See you soon!</p>
+      </div>
+    </div>
+
+    <!-- SIDEBAR (2 cols) -->
+    <div class="lg:col-span-2 space-y-6">
+      <!-- Call to book -->
+      <div class="bg-surface-container-low rounded-2xl p-7">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="material-symbols-outlined text-primary text-2xl">call</span>
+          <h3 class="font-headline font-bold text-lg text-on-surface">Prefer to call?</h3>
+        </div>
+        <a href="tel:5125550123" class="text-secondary text-2xl font-black hover:underline block mb-1">(512) 555-0123</a>
+        <p class="text-on-surface-variant text-sm">We're happy to take your reservation by phone during business hours.</p>
+      </div>
+
+      <!-- Hours -->
+      <div class="bg-surface-container-low rounded-2xl p-7">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="material-symbols-outlined text-primary text-2xl">schedule</span>
+          <h3 class="font-headline font-bold text-lg text-on-surface">Hours</h3>
+        </div>
+        <div class="space-y-2 text-sm text-on-surface-variant">
+          <div class="flex justify-between"><span>Mon – Thu</span><span class="font-semibold text-on-surface">11 AM – 9 PM</span></div>
+          <div class="flex justify-between"><span>Fri – Sat</span><span class="font-semibold text-on-surface">11 AM – 11 PM</span></div>
+          <div class="flex justify-between"><span>Sunday</span><span class="font-semibold text-on-surface">10 AM – 9 PM</span></div>
+        </div>
+        <div class="mt-4 pt-4 border-t border-outline-variant/20">
+          <p class="text-xs text-on-surface-variant">Last seating is 1 hour before closing. Walk-ins welcome based on availability.</p>
+        </div>
+      </div>
+
+      <!-- Location -->
+      <div class="bg-surface-container-low rounded-2xl p-7">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="material-symbols-outlined text-primary text-2xl">location_on</span>
+          <h3 class="font-headline font-bold text-lg text-on-surface">Location</h3>
+        </div>
+        <p class="text-on-surface-variant text-sm mb-3">1234 Main St, Dallas, TX 75201</p>
+        <a href="#" class="inline-flex items-center gap-2 text-primary font-bold text-sm hover:underline">
+          <span class="material-symbols-outlined text-sm">directions</span> Get Directions
+        </a>
+      </div>
+
+      <!-- Large party note -->
+      <div class="bg-inverse-surface rounded-2xl p-7">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="material-symbols-outlined text-secondary-container text-2xl">groups</span>
+          <h3 class="font-headline font-bold text-lg text-inverse-on-surface">Large Party?</h3>
+        </div>
+        <p class="text-inverse-on-surface/70 text-sm mb-4">For parties of 11 or more, or private dining events, please contact us directly or visit our catering page.</p>
+        <a href="catering.html" class="inline-flex items-center gap-2 bg-secondary-container text-on-secondary-container px-5 py-2.5 rounded-xl font-bold text-sm hover:opacity-90 transition-all">
+          Catering &amp; Events <span class="material-symbols-outlined text-sm">arrow_forward</span>
+        </a>
+      </div>
+
+      <!-- Map image -->
+      <div class="rounded-2xl overflow-hidden h-48 shadow-md">
+        <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaUfFxvSU6FS6_c4sjjueYQ-erR6kE78QFDzrNZXNAy487ZYIfpJBzbC2lcUi-UwESnf1J0elzkq4ZZF4KOsLNR0Dz5hJdX-TuSOdVseUG5ef-zxmZs-CkxnW781zsvR7uf74xwB7P5_ya0Pl4id_DPJJEnO0d14XqlBh0GHWcoCppIFi7PV7DMZWwteJj6WQhbowQx73R_FJM0-1b7HGt_klXuodXdr-B8_IVCBGR4Lm_2KV71Zrb-dMMfaivveWKhKAxP3q-yGk" alt="Map"/>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-surface-container-low border-t border-outline-variant/20">
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-8 px-8 md:px-12 py-14 max-w-7xl mx-auto">
+    <div class="col-span-2 md:col-span-1">
+      <div class="font-headline text-2xl font-black text-primary mb-3">Dos Charros</div>
+      <p class="text-on-surface-variant text-sm leading-relaxed">Hand-crafted TexMex excellence in the heart of Texas.</p>
+    </div>
+    <div><h4 class="font-bold text-primary uppercase tracking-widest text-xs mb-5">Explore</h4>
+      <ul class="space-y-3 text-sm">
+        <li><a href="menu.html" class="text-on-surface-variant hover:text-primary transition-colors">Full Menu</a></li>
+        <li><a href="catering.html" class="text-on-surface-variant hover:text-primary transition-colors">Catering</a></li>
+        <li><a href="reservations.html" class="text-primary font-bold">Reservations</a></li>
+      </ul>
+    </div>
+    <div><h4 class="font-bold text-primary uppercase tracking-widest text-xs mb-5">Company</h4>
+      <ul class="space-y-3 text-sm">
+        <li><a href="about.html" class="text-on-surface-variant hover:text-primary transition-colors">Our Story</a></li>
+        <li><a href="#" class="text-on-surface-variant hover:text-primary transition-colors">Careers</a></li>
+      </ul>
+    </div>
+    <div><h4 class="font-bold text-primary uppercase tracking-widest text-xs mb-5">Legal</h4>
+      <ul class="space-y-3 text-sm">
+        <li><a href="#" class="text-on-surface-variant hover:text-primary transition-colors">Privacy Policy</a></li>
+        <li><a href="#" class="text-on-surface-variant hover:text-primary transition-colors">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-outline-variant/20 px-8 md:px-12 py-6 flex justify-between items-center max-w-7xl mx-auto">
+    <p class="text-on-surface-variant text-xs">© 2024 Dos Charros TexMex. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="md:hidden fixed bottom-0 w-full bg-surface/90 backdrop-blur-xl z-50 px-4 py-2 flex justify-between items-center shadow-[0_-4px_16px_rgba(0,0,0,0.06)] border-t border-outline-variant/20">
+  <a href="index.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant min-w-0"><span class="material-symbols-outlined text-xl">home</span><span class="text-[9px] uppercase tracking-tighter font-bold">Home</span></a>
+  <a href="menu.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant min-w-0"><span class="material-symbols-outlined text-xl">restaurant_menu</span><span class="text-[9px] uppercase tracking-tighter font-bold">Menu</span></a>
+  <div class="relative -mt-8"><a href="reservations.html" class="w-14 h-14 bg-primary rounded-full shadow-2xl flex items-center justify-center text-white"><span class="material-symbols-outlined text-2xl">shopping_basket</span></a></div>
+  <a href="reservations.html" class="flex flex-col items-center gap-0.5 text-primary min-w-0"><span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">event_seat</span><span class="text-[9px] uppercase tracking-tighter font-bold">Book</span></a>
+  <a href="about.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant min-w-0"><span class="material-symbols-outlined text-xl">info</span><span class="text-[9px] uppercase tracking-tighter font-bold">About</span></a>
+</nav>
+<div class="md:hidden h-16"></div>
+
+<script>
+  document.getElementById('mobile-menu-btn').addEventListener('click', () => { document.getElementById('mobile-menu').classList.remove('hidden'); document.body.style.overflow = 'hidden'; });
+  document.getElementById('close-menu-btn').addEventListener('click', () => { document.getElementById('mobile-menu').classList.add('hidden'); document.body.style.overflow = ''; });
+  function handleSubmit(e) {
+    e.preventDefault();
+    e.target.classList.add('hidden');
+    document.getElementById('success-msg').classList.remove('hidden');
+  }
+</script>
+</body>
+</html>
